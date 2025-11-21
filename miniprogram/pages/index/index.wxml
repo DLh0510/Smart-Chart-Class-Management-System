@@ -1,0 +1,94 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 日期显示 -->
+  <view class="card">
+    <view class="date-info">
+      <text class="date-text">📅 {{currentDate}}</text>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="card">
+    <view class="card-title">统计信息</view>
+    <view class="stats">
+      <view class="stat-item">
+        <view class="stat-value">{{leaveList.length}}</view>
+        <view class="stat-label">今日请假</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{totalStudents}}</view>
+        <view class="stat-label">班级人数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{attendanceRate}}%</view>
+        <view class="stat-label">出勤率</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日请假人员 -->
+  <view class="card">
+    <view class="card-title">今日请假人员 ({{leaveList.length}}人)</view>
+    
+    <view wx:if="{{leaveList.length === 0}}" class="empty-state">
+      ✅ 今日无人请假
+    </view>
+    
+    <view wx:else>
+      <view class="leave-item" wx:for="{{leaveList}}" wx:key="id">
+        <view class="name">{{item.student_name}}</view>
+        <view class="info">原因：{{item.reason}}</view>
+        <view class="info days">请假天数：{{item.days}} 天</view>
+        <view class="return-date">应返校：{{item.returnDate}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日请假统计 -->
+  <view class="card">
+    <view class="card-title">📈 每日请假统计（最近7天）</view>
+    <view class="chart-container">
+      <view class="chart-item" wx:for="{{dailyStats}}" wx:key="date">
+        <view class="chart-date">{{item.dateLabel}}</view>
+        <view class="chart-bar-wrapper">
+          <view class="chart-bar" style="width: {{item.percentage}}%; background: {{item.count > 0 ? '#667eea' : '#e2e8f0'}}">
+            <text class="chart-value">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每周请假统计 -->
+  <view class="card">
+    <view class="card-title">📅 每周请假统计（最近4周）</view>
+    <view class="chart-container">
+      <view class="chart-item" wx:for="{{weeklyStats}}" wx:key="weekLabel">
+        <view class="chart-date" style="width: 140rpx;">
+          <view style="font-weight: bold; margin-bottom: 4rpx;">{{item.weekLabel}}</view>
+          <view style="font-size: 20rpx; color: #999;">{{item.dateLabel}}</view>
+        </view>
+        <view class="chart-bar-wrapper">
+          <view class="chart-bar" style="width: {{item.percentage}}%; background: {{item.count > 0 ? '#48bb78' : '#e2e8f0'}}">
+            <text class="chart-value">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每月请假统计 -->
+  <view class="card">
+    <view class="card-title">📊 每月请假统计（最近6个月）</view>
+    <view class="chart-container">
+      <view class="chart-item" wx:for="{{monthlyStats}}" wx:key="month">
+        <view class="chart-date">{{item.monthLabel}}</view>
+        <view class="chart-bar-wrapper">
+          <view class="chart-bar" style="width: {{item.percentage}}%; background: {{item.count > 0 ? '#764ba2' : '#e2e8f0'}}">
+            <text class="chart-value">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

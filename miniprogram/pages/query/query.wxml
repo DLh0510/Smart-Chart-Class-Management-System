@@ -1,0 +1,41 @@
+<!-- pages/query/query.wxml -->
+<view class="container">
+  <!-- 日期选择 -->
+  <view class="card">
+    <view class="card-title">选择日期</view>
+    <picker mode="date" value="{{queryDate}}" end="{{today}}" bindchange="onDateChange">
+      <view class="date-picker">
+        <text>📅 {{queryDate}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 请假人员列表 -->
+  <view class="card">
+    <view class="card-title">请假人员 ({{leaveList.length}}人)</view>
+    
+    <view wx:if="{{leaveList.length === 0}}" class="empty-state">
+      该日期无人请假
+    </view>
+    
+    <view wx:else>
+      <view class="leave-item" wx:for="{{leaveList}}" wx:key="id">
+        <view class="name">{{item.student_name}}</view>
+        <view class="info">原因：{{item.reason}}</view>
+        <view class="info days">请假天数：{{item.days}} 天</view>
+        <view class="return-date">应返校：{{item.returnDate}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计图表提示 -->
+  <view class="card">
+    <view class="card-title">💡 提示</view>
+    <view class="tip-text">
+      • 可以查看任意历史日期的请假情况
+      • 下拉刷新可以更新数据
+      • 详细统计图表请在电脑端查看
+    </view>
+  </view>
+</view>

@@ -1,0 +1,81 @@
+/* pages/index/index.wxss */
+.date-info {
+  text-align: center;
+  padding: 20rpx 0;
+}
+
+.date-text {
+  font-size: 32rpx;
+  color: #667eea;
+  font-weight: bold;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 图表样式 */
+.chart-container {
+  padding: 20rpx 0;
+}
+
+.chart-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.chart-date {
+  width: 120rpx;
+  font-size: 24rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.chart-bar-wrapper {
+  flex: 1;
+  height: 40rpx;
+  background: #f7fafc;
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50rpx;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.chart-value {
+  font-size: 22rpx;
+  color: white;
+  font-weight: bold;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}

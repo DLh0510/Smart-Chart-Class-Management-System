@@ -1,0 +1,11 @@
+node_modules/
+data/
+uploads/
+*.log
+.DS_Store
+
+# 数据库配置文件（包含敏感信息）
+config.js
+
+# 保留本地库文件
+!public/libs/

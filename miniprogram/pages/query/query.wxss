@@ -1,0 +1,22 @@
+/* pages/query/query.wxss */
+.date-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #f7fafc;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #667eea;
+}
+
+.arrow {
+  font-size: 40rpx;
+  color: #cbd5e0;
+}
+
+.tip-text {
+  font-size: 26rpx;
+  color: #718096;
+  line-height: 1.8;
+}

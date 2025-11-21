@@ -1,0 +1,14 @@
+{
+  "libVersion": "3.11.2",
+  "projectname": "25数媒3班智慧班级管理小程序",
+  "setting": {
+    "urlCheck": true,
+    "coverView": true,
+    "lazyloadPlaceholderEnable": false,
+    "skylineRenderEnable": false,
+    "preloadBackgroundData": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "compileHotReLoad": true
+  }
+}

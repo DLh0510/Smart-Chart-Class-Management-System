@@ -1,0 +1,98 @@
+/* pages/admin/admin.wxss */
+.login-container {
+  padding-top: 100rpx;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40rpx;
+}
+
+.password-input {
+  background: #f7fafc;
+  border-radius: 8rpx;
+  padding: 24rpx;
+  margin-bottom: 30rpx;
+  font-size: 28rpx;
+}
+
+.btn-add {
+  float: right;
+  background: #48bb78;
+  color: white;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  border: none;
+  line-height: 1.5;
+}
+
+.student-list {
+  max-height: 400rpx;
+}
+
+.student-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.student-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.btn-delete {
+  background: #fc8181;
+  color: white;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  border: none;
+  line-height: 1.5;
+}
+
+.date-info {
+  text-align: center;
+  padding: 20rpx;
+  background: #f7fafc;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+  color: #667eea;
+}
+
+.leave-form {
+  max-height: 500rpx;
+}
+
+.form-item {
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+}
+
+.student-name-label {
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.btn-logout {
+  background: #fc8181;
+  color: white;
+  width: 100%;
+  border-radius: 8rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  border: none;
+}

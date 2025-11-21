@@ -1,0 +1,87 @@
+/* app.wxss */
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system-font, "Helvetica Neue", sans-serif;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 2rpx solid #667eea;
+}
+
+.empty-state {
+  text-align: center;
+  color: #999;
+  padding: 60rpx 0;
+  font-size: 28rpx;
+}
+
+.leave-item {
+  background: #fff5f5;
+  border-left: 6rpx solid #fc8181;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border-radius: 8rpx;
+}
+
+.leave-item .name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #c53030;
+  margin-bottom: 10rpx;
+}
+
+.leave-item .info {
+  font-size: 26rpx;
+  color: #718096;
+  margin-top: 8rpx;
+}
+
+.leave-item .days {
+  color: #4299e1;
+  font-weight: 500;
+}
+
+.leave-item .return-date {
+  color: #38a169;
+  font-weight: 600;
+  background: #f0fff4;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  display: inline-block;
+  margin-top: 10rpx;
+}
+
+.btn-primary {
+  background: #667eea;
+  color: white;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.btn-secondary {
+  background: #48bb78;
+  color: white;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  text-align: center;
+  font-size: 28rpx;
+}

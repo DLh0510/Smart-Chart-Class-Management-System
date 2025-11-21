@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧图表班级管理系统</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="libs/chart.min.js"></script>
+    <script src="libs/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 智慧图表班级管理系统</h1>
+            <p class="subtitle">班主任请假管理工具</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：数据输入区 -->
+            <div class="left-panel">
+                <section class="card">
+                    <h2>📋 班级名单管理</h2>
+                    <div class="upload-section">
+                        <button id="downloadTemplateBtn" class="btn-template">📥 下载Excel模板</button>
+                        <label for="fileInput" class="upload-btn">
+                            📁 导入Excel名单
+                            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none">
+                        </label>
+                        <button id="manualAddBtn" class="btn-secondary">✏️ 手动添加学生</button>
+                    </div>
+                    
+                    <div id="studentList" class="student-list"></div>
+                </section>
+
+                <section class="card">
+                    <h2>📝 今日请假登记</h2>
+                    <div class="today-info">
+                        <p>今天是：<span id="currentDate"></span></p>
+                    </div>
+                    <div id="leaveForm" class="leave-form"></div>
+                </section>
+            </div>
+
+            <!-- 右侧：图表展示区 -->
+            <div class="right-panel">
+                <section class="card">
+                    <h2>📅 今日请假人员</h2>
+                    <div id="todayLeaveList" class="today-leave-list">
+                        <p class="empty-state">暂无请假记录</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>📈 每日请假统计</h2>
+                    <canvas id="dailyChart"></canvas>
+                </section>
+
+                <section class="card">
+                    <h2>📊 每月请假统计</h2>
+                    <canvas id="monthlyChart"></canvas>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="app-client.js"></script>
+</body>
+</html>

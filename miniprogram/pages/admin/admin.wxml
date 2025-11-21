@@ -1,0 +1,77 @@
+<!-- pages/admin/admin.wxml -->
+<view class="container">
+  <!-- 未登录状态 -->
+  <view wx:if="{{!isAdmin}}" class="login-container">
+    <view class="card">
+      <view class="login-title">🔐 班主任登录</view>
+      <input class="password-input" type="password" placeholder="请输入管理密码" value="{{password}}" bindinput="onPasswordInput" />
+      <button class="btn-primary" bindtap="login">登录</button>
+    </view>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view wx:else>
+    <!-- 学生名单管理 -->
+    <view class="card">
+      <view class="card-title">
+        学生名单管理
+        <button class="btn-add" bindtap="addStudent">➕ 添加</button>
+      </view>
+      
+      <view wx:if="{{students.length === 0}}" class="empty-state">
+        暂无学生，请添加学生
+      </view>
+      
+      <scroll-view wx:else scroll-y class="student-list">
+        <view class="student-item" wx:for="{{students}}" wx:key="id">
+          <text class="student-name">{{item.name}}</text>
+          <button class="btn-delete" bindtap="deleteStudent" data-id="{{item.id}}" data-name="{{item.name}}">删除</button>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 今日请假登记 -->
+    <view class="card">
+      <view class="card-title">今日请假登记</view>
+      <view class="date-info">📅 {{currentDate}}</view>
+      
+      <view wx:if="{{students.length === 0}}" class="empty-state">
+        请先添加学生
+      </view>
+      
+      <scroll-view wx:else scroll-y class="leave-form">
+        <view class="form-item" wx:for="{{students}}" wx:key="id">
+          <checkbox-group bindchange="onLeaveChange" data-student="{{item}}">
+            <label class="checkbox-label">
+              <checkbox value="{{item.id}}" checked="{{item.isLeave}}" />
+              <text class="student-name-label">{{item.name}}</text>
+            </label>
+          </checkbox-group>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 今日请假人员 -->
+    <view class="card">
+      <view class="card-title">今日请假人员 ({{todayLeaveList.length}}人)</view>
+      
+      <view wx:if="{{todayLeaveList.length === 0}}" class="empty-state">
+        ✅ 今日无人请假
+      </view>
+      
+      <view wx:else>
+        <view class="leave-item" wx:for="{{todayLeaveList}}" wx:key="id">
+          <view class="name">{{item.student_name}}</view>
+          <view class="info">原因：{{item.reason}}</view>
+          <view class="info days">请假天数：{{item.days}} 天</view>
+          <view class="return-date">应返校：{{item.returnDate}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="card">
+      <button class="btn-logout" bindtap="logout">🚪 退出登录</button>
+    </view>
+  </view>
+</view>

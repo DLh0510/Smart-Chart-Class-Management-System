@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班级管理后台 - 班主任专用</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="libs/chart.min.js"></script>
+    <script src="libs/xlsx.full.min.js"></script>
+    <style>
+        .admin-badge {
+            background: #fc8181;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        
+        .view-link {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: #48bb78;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-size: 0.9em;
+            z-index: 1000;
+        }
+        
+        .view-link:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+        
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .login-box h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+        }
+        
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .login-box button:hover {
+            background: #5568d3;
+        }
+        
+        .error-msg {
+            color: #fc8181;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+            font-size: 0.9em;
+        }
+        
+        @media (min-width: 768px) {
+            .admin-badge {
+                padding: 5px 15px;
+                font-size: 0.9em;
+                margin-left: 10px;
+            }
+            
+            .view-link {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+            
+            .login-box {
+                padding: 40px;
+            }
+            
+            .login-box h2 {
+                margin-bottom: 30px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-box">
+            <h2>🔐 班主任登录</h2>
+            <input type="password" id="passwordInput" placeholder="请输入管理密码" />
+            <button onclick="login()">登录</button>
+            <p class="error-msg" id="errorMsg">密码错误，请重试</p>
+            <p style="text-align: center; margin-top: 20px; color: #999; font-size: 0.9em;">
+                <a href="view.html" style="color: #667eea;">返回查看页面</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- 管理界面 -->
+    <div id="adminContent" style="display: none;">
+        <div class="container">
+            <header>
+                <h1>📊 智慧图表班级管理系统 <span class="admin-badge">班主任管理</span></h1>
+                <p class="subtitle">班主任请假管理工具</p>
+            </header>
+
+            <div class="main-content">
+                <!-- 左侧：数据输入区 -->
+                <div class="left-panel">
+                    <section class="card">
+                        <h2>📋 班级名单管理</h2>
+                        <div class="upload-section">
+                            <button id="downloadTemplateBtn" class="btn-template">📥 下载Excel模板</button>
+                            <label for="fileInput" class="upload-btn">
+                                📁 导入Excel名单
+                                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none">
+                            </label>
+                            <button id="manualAddBtn" class="btn-secondary">✏️ 手动添加学生</button>
+                        </div>
+                        
+                        <div id="studentList" class="student-list"></div>
+                    </section>
+
+                    <section class="card">
+                        <h2>📝 今日请假登记</h2>
+                        <div class="today-info">
+                            <p>今天是：<span id="currentDate"></span></p>
+                        </div>
+                        <div id="leaveForm" class="leave-form"></div>
+                    </section>
+                </div>
+
+                <!-- 右侧：图表展示区 -->
+                <div class="right-panel">
+                    <section class="card">
+                        <h2>📅 请假人员查询</h2>
+                        <div class="date-selector">
+                            <label for="queryDate">选择日期：</label>
+                            <input type="date" id="queryDate" />
+                            <button onclick="queryByDate()" class="btn-query">查询</button>
+                            <button onclick="resetToToday()" class="btn-today">今天</button>
+                        </div>
+                        <div id="todayLeaveList" class="today-leave-list">
+                            <p class="empty-state">暂无请假记录</p>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <h2>📈 每日请假统计</h2>
+                        <canvas id="dailyChart"></canvas>
+                    </section>
+
+                    <section class="card">
+                        <h2>📊 每月请假统计</h2>
+                        <canvas id="monthlyChart"></canvas>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <a href="view.html" class="view-link">👁️ 查看页面</a>
+    </div>
+
+    <script src="app-client.js"></script>
+    <script>
+        // 简单的密码验证（实际应用中应该使用后端验证）
+        const ADMIN_PASSWORD = 'admin123'; // 可以修改为你的密码
+        
+        function login() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+                localStorage.setItem('isAdmin', 'true');
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+        
+        // 检查是否已登录
+        window.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('isAdmin') === 'true') {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+            }
+            
+            // 回车登录
+            document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

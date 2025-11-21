@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班级请假查看 - 班委专用</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="libs/chart.min.js"></script>
+    <style>
+        .view-only-badge {
+            background: #48bb78;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        
+        .admin-link {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: #667eea;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-size: 0.9em;
+            z-index: 1000;
+        }
+        
+        .admin-link:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+        
+        .week-summary {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        @media (min-width: 768px) {
+            .view-only-badge {
+                padding: 5px 15px;
+                font-size: 0.9em;
+                margin-left: 10px;
+            }
+            
+            .admin-link {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 班级请假查看系统 <span class="view-only-badge">班委查看</span></h1>
+            <p class="subtitle">实时查看班级请假情况</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：今日请假 -->
+            <div class="left-panel">
+                <section class="card">
+                    <h2>📅 请假人员查询</h2>
+                    <div class="today-info">
+                        <p>今天是：<span id="currentDate"></span></p>
+                    </div>
+                    <div class="date-selector">
+                        <label for="queryDate">选择日期：</label>
+                        <input type="date" id="queryDate" />
+                        <button onclick="queryByDate()" class="btn-query">查询</button>
+                        <button onclick="resetToToday()" class="btn-today">今天</button>
+                    </div>
+                    <div id="todayLeaveList" class="today-leave-list">
+                        <p class="empty-state">加载中...</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>📈 每日请假统计</h2>
+                    <canvas id="dailyChart"></canvas>
+                </section>
+            </div>
+
+            <!-- 右侧：月度统计 -->
+            <div class="right-panel">
+                <section class="card">
+                    <h2>📊 每月请假统计</h2>
+                    <canvas id="monthlyChart"></canvas>
+                </section>
+
+                <section class="card">
+                    <h2>📋 本周请假汇总</h2>
+                    <div id="weekSummary" class="week-summary">
+                        <p class="empty-state">加载中...</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <a href="admin.html" class="admin-link">🔐 班主任登录</a>
+
+    <script src="view-client.js"></script>
+</body>
+</html>
